@@ -1,0 +1,1135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%; /* Занимает всю высоту окна браузера */
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Занимает как минимум всю высоту окна браузера */
+}
+
+main {
+    flex: 1; /* Занимает все доступное пространство между header и footer */
+    padding: 20px; /* Добавьте отступы для контента */
+}
+
+/* Header */
+header {
+    background-color: #343a40;
+    
+    padding: 15px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    margin-bottom: 10px;
+    font-size: 1.8em;
+}
+
+header a {
+    color: #61dafb;
+    text-decoration: none;
+    margin-right: 15px;
+    transition: color 0.3s;
+    font-weight: 700;
+    font-size: 17px;
+   
+}
+
+header a:hover {
+    color: #95d5ff;
+}
+
+.bghead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    margin-top: 5px;
+}
+
+.nav li {
+    margin: 0 20px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #61dafb;
+    transition: color 0.3s;
+}
+
+.nav a:hover {
+    color: #21a1f1;
+}
+
+.footer {
+    background-color: #282c34;
+    color: white;
+    padding: 20px 0;
+    text-align: center; /* Центрирование контента футера */
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 20px;
+}
+
+.footer-column {
+    flex: 1;
+    margin: 0 10px;
+    text-align: left; /* Выравнивание текста по левому краю */
+}
+.footer-column1{
+margin-left: 50px;
+
+}
+
+.footer-column2{
+    margin-right: 100px;
+    flex: 1;
+    text-align: left; /* Выравнивание текста по левому краю */
+    }
+.footer-column h4 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    
+}
+.footerContackts{
+    text-align: center;
+}
+.footer-column ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.footer-column li {
+    margin-bottom: 5px;
+}
+
+.footer-column a {
+    color: #61dafb;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: #21a1f1;
+}
+
+.footer-rights {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.modal {
+    display: none; /* Скрываем модальное окно по умолчанию */
+    position: fixed; /* Фиксированное положение */
+    z-index: 1000; /* На верхнем уровне */
+    left: 0;
+    top: 0;
+    width: 100%; /* Полная ширина */
+    height: 100%; /* Полная высота */
+    overflow: auto; /* Прокрутка, если необходимо */
+    background-color: rgba(0, 0, 0, 0.7); /* Полупрозрачный фон */
+   
+}
+
+.modal-content {
+    background-color: #fff;
+    position: absolute;
+    top: 1%;       /* Начальное положение от верхнего края */
+    left: 50%;      /* Центрируем по горизонтали */
+    transform: translateX(-50%) translateY(-1%); /* Поднимаем выше */ /* Увеличиваем отрицательное значение translateY */
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    width: 360px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+h2 {
+    text-align: center; /* Центрируем заголовок */
+    margin-bottom: 20px; /* Отступ снизу */
+}
+button {
+    padding: 10px 15px; /* Увеличенные отступы для кнопок */
+    background-color: #007bff; /* Цвет кнопки */
+    color: white;
+    border: none;
+    border-radius: 5px; /* Закругленные углы */
+    cursor: pointer;
+    transition: background-color 0.3s; /* Плавный переход цвета при наведении */
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+.modal-input {
+    width: 100%; /* Полная ширина полей ввода */
+    padding: 10px; /* Внутренние отступы */
+    margin: 10px 0; /* Отступы сверху и снизу */
+    border: 1px solid #ccc; /* Рамка */
+    border-radius: 5px; /* Закругленные углы */
+    font-size: 16px; /* Размер шрифта */
+    transition: border-color 0.3s; /* Плавный переход цвета рамки */
+}
+
+.modal-input:focus {
+    border-color: #007bff; /* Цвет рамки при фокусе */
+    outline: none; /* Убираем стандартный контур */
+}
+
+.modal-button {
+    width: 100%; /* Полная ширина кнопок */
+    padding: 10px; /* Внутренние отступы */
+    background-color: #007bff; /* Цвет кнопки */
+    color: white; /* Цвет текста кнопки */
+    border: none; /* Без рамки */
+    border-radius: 5px; /* Закругленные углы */
+    cursor: pointer; /* Курсор при наведении */
+    font-size: 16px; /* Размер шрифта */
+    transition: background-color 0.3s; /* Плавный переход цвета при наведении */
+    margin-top: 15px;
+}
+
+
+
+.link-button {
+    background: none; /* Без фона */
+    border: none; /* Без рамки */
+    color: #007bff; /* Цвет текста */
+    cursor: pointer; /* Курсор при наведении */
+    background: white;
+    font-size: 18px;
+    margin-left: 10px;
+    
+}
+
+.link-button:hover {
+    background-color:white;
+}
+#loginButton{
+    padding: 12px 25px; /* Увеличенные отступы для кнопок */
+    background-color: #007bff; /* Цвет кнопки */
+    font-size: 16px;
+    color: white;
+    border: none;
+    border-radius: 5px; /* Закругленные углы */
+    cursor: pointer;
+    transition: background-color 0.3s; /* Плавный переход цвета при наведении */
+}
+#loginButton:hover {
+    background-color: #0056b3;
+}
+#forgotPasswordLink{
+    text-decoration: none;
+    font-size: 20px;;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.close {
+    color: #aaa; /* Цвет для кнопки закрытия */
+    float: right; /* Вправо */
+    font-size: 28px; /* Размер шрифта */
+    font-weight: bold; /* Жирный шрифт */
+}
+
+.close:hover,
+.close:focus {
+    color: black; /* Цвет при наведении */
+    text-decoration: none; /* Без подчеркивания */
+    cursor: pointer; /* Курсор при наведении */
+}
+
+/* Стили для кнопок и полей ввода */
+input {
+    display: block;
+    margin: 10px 0;
+    padding: 10px;
+    width: calc(100% - 22px); /* Учитываем отступы */
+}
+
+
+
+
+.manga-container {
+    flex-grow: 1; /* Позволяет контейнеру с мангой занимать оставшееся пространство */
+    display: flex; /* Используем flexbox для размещения карточек */
+    flex-wrap: wrap; /* Позволяет карточкам переноситься на новую строку, если не хватает места */
+    gap: 20px; /* Отступы между карточками */
+    padding-left: 100px; /* Отступы вокруг контейнера с карточками */
+}
+
+.manga-card {
+    width: 250px; /* Фиксированная ширина */
+    /*  Увеличиваем высоту по умолчанию */
+    height: 480px;  /*  Автоматическая высота в зависимости от контента  */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden; /* Обрезаем содержимое, выходящее за рамки */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Легкая тень */
+    transition: transform 0.2s ease; /* Плавная анимация при наведении */
+    cursor: pointer; /* Изменение курсора при наведении */
+    background: white;
+}
+
+/* Эффект при наведении на карточку */
+.manga-card:hover {
+    transform: translateY(-5px); /* Сдвигаем вверх при наведении */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Стили для изображения товара */
+.manga-card img {
+    width: 100%; /* Изображение занимает всю ширину карточки */
+    height: 370px; /* Фиксированная высота */
+    object-fit: cover; /* Масштабируем изображение с сохранением пропорций */
+    display: block; /* Убираем отступ снизу у блочных элементов */
+}
+.manga-card h4 {
+    
+   
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Максимум 2 строки */
+    -webkit-box-orient: vertical;
+    word-break: break-word;
+    line-height: 1.47; /*  Устанавливаем line-height для имитации двух строк  */
+    /*  Рассчитываем высоту, учитывая font-size и line-height  */
+    height: calc(1.2em * 2 * 1.4); /*  Пример расчета для 2 строк */
+}
+.manga-card p{
+    font-size: 18px;
+}
+* Стили для страницы корзины */
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Отступы между товарами */
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: #fff; /* Белый фон для товаров */
+}
+
+.cart-item-img {
+    width: 100px;
+    height: 150px;
+    margin-right: 10px;
+}
+
+.cart-item-name {
+    flex-grow: 1;
+}
+
+.cart-item-quantity {
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.quantity-button {
+   
+    background-color: #f0f0f0; /* Фон для кнопок */
+    border: 1px solid #ccc; /* Рамка для кнопок */
+    cursor: pointer;
+}
+
+.quantity {
+    margin: 0 5px; /* Отступы вокруг количества */
+}
+
+.total-price {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold; /* Жирный шрифт для итоговой цены */
+}
+.product-container {
+    padding: 20px;
+    margin-left: 200px;
+}
+
+.product-title {
+    margin-bottom: 20px; /* Отступ снизу для названия */
+}
+
+.product-details {
+    display: flex; /* Используем flexbox для размещения картинки и информации */
+}
+
+.product-image {
+    width: 250px; /* Фиксированная ширина картинки */
+    height: auto; /* Автоматическая высота */
+    margin-right: 100px; /* Увеличенный отступ справа от картинки */
+    
+}
+
+.product-details {
+    display: flex; /* Используем flexbox для размещения картинки и информации */
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column; /* Вертикальное размещение параметров */
+    margin-right: 20px; /* Отступ справа от столбика с параметрами */
+}
+
+.button-group {
+    display: flex; /* Используем flexbox для кнопок */
+    flex-direction: column; /* Вертикальное размещение кнопок */
+    justify-content: flex-start; /* Выравнивание кнопок по верхнему краю */
+    align-items: flex-start; /* Выравнивание кнопок по левому краю */
+}
+
+.favorite-button {
+    padding: 10px; /* Отступы для кнопки "Добавить в Избранное" */
+    background-color: #f0f0f0; /* Цвет кнопки */
+    border: 1px solid #ccc; /* Рамка для кнопки */
+    cursor: pointer; /* Курсор при наведении */
+    
+}
+
+.favorites-container {
+    display: flex; /* Используем флексбокс для размещения кнопок и списка */
+    justify-content: space-between; /* Разделяем кнопки и список по краям */
+    align-items: flex-start; /* Выравнивание по верхнему краю */
+    margin: 20px; /* Отступы вокруг контейнера */
+
+    
+}
+
+
+
+.favorites-list {
+    display: flex; /* Используем флексбокс для вертикального размещения элементов */
+    flex-direction: column; /* Вертикальное размещение элементов списка */
+    flex-grow: 1; /* Позволяем списку занимать оставшееся пространство */
+    margin-left: 50px; /* Отступ слева от кнопок */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    margin-bottom: 20px;
+    
+}
+
+.favorites-list li {
+    display: flex; /* Используем флексбокс для размещения изображения и текста */
+    align-items: center; /* Выравнивание по вертикали */
+    margin-bottom: 15px; /* Отступы между элементами списка */
+    border: 1px solid #ccc; /* Рамка вокруг элемента списка */
+    padding: 10px; /* Внутренние отступы элемента списка */
+    border-radius: 5px; /* Закругленные углы рамки */
+}
+
+.favorites-list img {
+    margin-right: 50px; /* Отступ между изображением и текстом */
+}
+
+.favorites-list span {
+    font-size: 22px; /* Размер текста для названия манги */
+    flex-grow: 1; /* Позволяем тексту занимать оставшееся пространство */
+}
+
+.price {
+    margin-bottom: 10px; /* Отступ снизу для цены */
+    font-size: 18px; /* Размер шрифта для цены */
+    font-weight: bold; /* Жирный шрифт для цены */
+}
+
+.buy-buttons {
+    display: flex; /* Используем flexbox для кнопок "Купить" */
+    justify-content: flex-start; /* Выравнивание по левому краю */
+}
+
+.buy-button {
+    padding: 1px; /* Увеличенный внутренний отступ для кнопки "Купить" */
+    background-color: #007bff; /* Цвет кнопки */
+    color: white; /* Цвет текста кнопки */
+    border: none; /* Без рамки */
+    cursor: pointer; /* Курсор при наведении */
+    width: 50%; /* Кнопка занимает всю ширину родителя */
+    font-size: 20px; /* Размер шрифта кнопки */
+    margin-right: 10px; /* Отступ слева для кнопки "Купить" */
+}
+
+.buy-button:hover {
+    background-color: #0056b3; /* Цвет кнопки при наведении */
+}
+
+.account-info {
+    display: flex; /* Используем флексбокс для размещения кнопок и деталей */
+    margin-left: 30px; /* Общий отступ слева для всего блока */
+}
+
+.account-buttons {
+    display: flex;
+    flex-direction: column; /* Вертикальное размещение кнопок */
+    margin-right: 200px; /* Отступ справа для выравнивания с user-details */
+}
+
+.account-button{
+    margin-top: 20px;
+}
+
+.user-details {
+    display: flex; /* Используем флексбокс для выравнивания текста */
+    flex-direction: column; /* Вертикальное размещение информации */
+   
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        margin-bottom: 20px;
+    
+}
+.detail-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.detail-item {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.user-details p {
+    margin: 15px 30px; /* Отступы между информацией */
+    font-size: 20px; /* Размер текста */
+}
+
+.account-buttons {
+    display: flex;
+    flex-direction: column; /* Вертикальное размещение кнопок */
+    margin-right: 20px; /* Отступ справа от кнопок */
+}
+
+.change-button {
+    align-self: flex-start; /* Выравнивание кнопки по левому краю */
+    padding: 10px 15px; /* Отступы для кнопки */
+    background-color: #007bff; /* Цвет кнопки */
+    color: white; /* Цвет текста кнопки */
+    border: none; /* Без рамки */
+    border-radius: 5px; /* Закругленные углы */
+    cursor: pointer; /* Курсор при наведении */
+    transition: background-color 0.3s; /* Плавный переход цвета при наведении */
+    margin-top: 13px;
+   
+}
+
+.account-buttons button {
+    margin-bottom: 10px; /* Отступ между кнопками */
+    padding: 10px; /* Увеличенные отступы для кнопок */
+    cursor: pointer; /* Курсор при наведении */
+}
+
+.rating-container {
+    display: flex;
+    cursor: pointer;
+}
+
+.star, .average-star {
+    font-size: 24px;
+    color: gray; /* Цвет неактивных звезд */
+    transition: color 0.2s;
+}
+
+.star:hover, .average-star:hover {
+    color: gold; /* Цвет при наведении */
+}
+
+.container {
+    display: flex; /* Используем flexbox для размещения колонок */
+}
+
+
+.filter-container {
+    width: 240px; /* Новая ширина контейнера с фильтрами */
+    padding: 15px; /* Отступы внутри контейнера */
+    background-color: #f9f9f9; /* Цвет фона для фильтров */
+    border: 1px solid #ccc; /* Рамка вокруг фильтров */
+    margin-right: 20px; /* Отступ справа от контейнера с фильтрами */
+    max-height: 700px;
+    display: inline-block;
+    vertical-align: top;
+}
+
+#mangaContainer {
+   
+    width: calc(100% - 440px); /*  100% - ширина filter-container - отступ */
+    vertical-align: top;
+}
+.price-filter, .type-filter, .publisher-filter {
+    margin-bottom: 15px; /* Отступ между группами фильтров */
+}
+
+
+
+label {
+    display: block; /* Отображение меток как блочные элементы */
+   
+}
+
+input[type="number"] {
+    width: 100px; /* Уменьшаем ширину полей ввода */
+    padding: 5px; /* Уменьшаем внутренние отступы */
+    margin-bottom: 10px; /* Отступ между полями ввода */
+}
+
+.main-container {
+    display: flex; /* Используем flexbox для размещения колонок */
+    margin-left: 30px; /* Отступ слева от общего контейнера */
+    margin-right: 50px; /* Отступ справа от общего контейнера */
+}
+.logo a {
+    text-decoration: none; /* Убираем подчеркивание ссылки */
+    font-size: 28px; /* Увеличиваем размер шрифта для логотипа */
+    font-weight: bold; /* Жирный шрифт для логотипа */
+    color: #61dafb; /* Цвет логотипа */
+    transition: color 0.3s; /* Плавный переход цвета при наведении */
+    margin-bottom: 5px;
+}
+
+.logo a:hover {
+    color: #21a1f1; /* Цвет логотипа при наведении */
+}
+
+#searchInput {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin-left: 20px; /* Отступ слева от поля поиска */
+    width: 250px; /* Ширина поля поиска */
+    max-width: 250px; /* Максимальная ширина поля поиска */
+}
+
+.checkbox-label {
+    display: flex; /* Используем флексбокс для выравнивания */
+    align-items: center; /* Центрируем по вертикали */
+    margin-bottom: 10px; /* Отступ между чекбоксами */
+    cursor: pointer; /* Курсор при наведении */
+}
+
+.checkbox-label input[type="checkbox"] {
+    margin-right: 10px; /* Отступ справа от чекбокса */
+    width: 20px; /* Размер чекбокса */
+    height: 20px; /* Высота чекбокса */
+    cursor: pointer; /* Курсор при наведении на чекбокс */
+}
+
+/* Стили для чекбоксов */
+.checkbox-label input[type="checkbox"]:checked {
+    background-color: #007bff; /* Цвет фона при выборе */
+}
+
+/* Стиль для чекбоксов с использованием псевдоэлементов для кастомизации */
+.checkbox-label input[type="checkbox"] {
+    appearance: none; /* Убираем стандартный стиль чекбокса */
+    border: 2px solid #007bff; /* Рамка для чекбокса */
+    border-radius: 3px; /* Закругленные углы */
+    position: relative; /* Позиционирование для псевдоэлемента */
+}
+
+.checkbox-label input[type="checkbox"]:checked::before {
+    content: ''; /* Создаем псевдоэлемент для отметки */
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    width: 10px; /* Ширина отметки */
+    height: 2px; /* Высота отметки */
+    background-color: white; /* Цвет отметки */
+    transform: rotate(45deg); /* Поворот для создания галочки */
+}
+
+.checkbox-label input[type="checkbox"]:checked::after {
+    content: ''; /* Создаем псевдоэлемент для отметки */
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    width: 2px; /* Высота отметки */
+    height: 10px; /* Ширина отметки */
+    background-color: white; /* Цвет отметки */
+}
+
+.order-item {
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+.order-item img {
+    max-width: 100px;
+    height: auto;
+    margin-right: 10px;
+}
+
+.item-details {
+    display: flex; /* Используем Flexbox */
+    align-items: center; /* Выравниваем элементы по вертикали */
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    /* flex-direction: column;  Удаляем или комментируем эту строку */
+    align-items: center;
+}
+
+.pagination a {
+    display: flex; /* Используем flexbox для центрирования */
+    justify-content: center; /* Центрируем по горизонтали */
+    align-items: center; /* Центрируем по вертикали */
+    width: 50px;  /* Увеличиваем ширину круга */
+    height: 50px; /* Увеличиваем высоту круга */
+    font-size: 20px; /* Уменьшаем размер шрифта */
+    border-radius: 50%;
+    margin: 0 5px;
+    text-decoration: none;
+
+    border: 2px solid #0056b3; /* Добавляем границу */
+}
+
+
+
+.pagination a.active {
+    background-color: #007bff; /* Заливаем фон активной страницы */
+    color: white; /* Цифру делаем белой */
+}
+
+.bg{
+    background: white;
+    background-clip: content-box;
+}
+.size{
+    padding: 50px;
+}
+
+/* Order Item Styles */
+.order-item {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.order-details {
+    display: flex; /* Используем Flexbox для выравнивания в строку */
+    justify-content: space-between; /* Равномерное распределение элементов */
+    align-items: center; /* Выравнивание по вертикали */
+    margin-bottom: 15px;
+    font-weight: bold;
+    flex-wrap: wrap; /* Разрешаем перенос на новую строку для маленьких экранов */
+}
+
+.order-details p {
+    margin-bottom: 5px; /* Отступ между элементами */
+}
+
+.item-details {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.item-details img {
+    width: 120px; /* Увеличили размер картинки */
+    height: auto;
+    border-radius: 8px; /* Закруглили углы */
+    margin-right: 20px; /* Увеличили отступ */
+    object-fit: cover; /* Для лучшего отображения */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Добавили тень */
+}
+
+.item-info {
+    flex-grow: 1;
+}
+
+.item-info p {
+    margin-bottom: 8px; /* Добавили отступы между строками */
+    font-size: 1.1em; /* Увеличили размер шрифта */
+}
+
+/* Опционально: Медиа-запрос для мобильных устройств */
+@media (max-width: 768px) {
+    main {
+        flex-direction: column; /* Размещение элементов друг под другом */
+    }
+
+    .item-info {
+        text-align: left;  /* Выравнивание текста по левому краю на мобильных */
+    }
+
+    .item-details{
+        flex-direction: column;
+    }
+    .item-details img {
+        margin-bottom: 10px;
+        margin-right: 0;
+
+    }
+
+}
+.margin{
+    margin-right:40px;
+}
+.margin-name {
+    font-size: 22px;
+    width: 200px; /* Фиксированная ширина */
+    margin-right: 120px;
+    margin-left: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.margin-quantity {
+    margin-left: 10px;
+    font-size: 20px;
+    color: #555;
+    margin-right: 130px;
+}
+
+
+.margin-price {
+    width: 200px; /* Фиксированная ширина */
+    text-align: right;
+    font-size: 22px;
+    color: #333;
+    white-space: nowrap; /* Запрещаем перенос строк */
+    margin-right: 200px;
+    margin-left: 0px;
+}
+.edit-user-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-user-form label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.edit-user-form input[type="text"],
+.edit-user-form input[type="password"],
+.edit-user-form select {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.edit-user-form button[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.edit-user-form button[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+
+.edit-product-form label {
+    font-weight: bold;
+ 
+}
+
+.edit-product-form input[type="text"],
+.edit-product-form input[type="number"],
+.edit-product-form textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.edit-product-form textarea {
+    height: 150px; /* Высота текстовой области */
+}
+
+.edit-product-form br {
+    display: none; /* Скрываем переносы строк */
+}
+
+.edit-product-form button[type="submit"] {
+    grid-column: span 2; /* Кнопка занимает две колонки */
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.edit-product-form button[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+.current-image {
+  
+    margin-top: 20px;
+    
+}
+.editImg{
+    width: 200px;
+    height: 250px;
+}
+#city {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    margin: 20px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+}
+
+#city:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+#city option {
+    padding: 10px;
+    background-color: #fff;
+    color: #333;
+}
+
+/* Стили для блока с бонусами */
+.bonus-info {
+    margin: 25px 0;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.bonus-info p {
+    margin: 12px 0;
+    font-size: 16px;
+    color: #495057;
+    line-height: 1.5;
+}
+
+.bonus-info p:first-child {
+    margin-top: 0;
+}
+
+.bonus-info p:last-child {
+    margin-bottom: 0;
+}
+
+.bonus-info span {
+    font-weight: 600;
+    color: #212529;
+}
+
+/* Стили для поля ввода бонусов */
+#bonus-input {
+    width: 100px;
+    padding: 8px 12px;
+    margin: 0 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 16px;
+    text-align: center;
+}
+
+#bonus-input:focus {
+    outline: none;
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Адаптивные стили */
+@media (max-width: 768px) {
+    #city {
+        max-width: 100%;
+    }
+    
+    .bonus-info {
+        padding: 15px;
+    }
+    
+    #bonus-input {
+        width: 80px;
+    }
+}
+
+.deleteFavorite{
+    margin-right: 10px;
+   
+}
+
+.favoritPD{
+display: flex;
+ justify-content: space-between; 
+ align-items: center;
+}
+
+.favorith4{
+   margin-top: 10px;
+}
+
+.descBut:hover{
+    background: #f4f4f4;
+}
+.zagolovok{
+    color: white;
+}
+
+.detail-row1{
+    display: flex;
+    justify-content: flex-end;
+}
+.editUserz{
+    color:white;
+}
+.support-widget {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.support-header {
+    background: linear-gradient(135deg, #6e48aa 0%, #9d50bb 100%);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.support-header:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.support-header span {
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+
+
+.support-form {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    width: 300px;
+    margin-top: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.support-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    resize: none;
+    height: 220px;
+    margin-bottom: 15px;
+    font-family: inherit;
+    transition: border 0.3s;
+}
+
+.support-form textarea:focus {
+    border-color: #6e48aa;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(110, 72, 170, 0.2);
+}
+
+.support-form button {
+    background: linear-gradient(135deg, #6e48aa 0%, #9d50bb 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    width: 100%;
+    transition: all 0.3s;
+}
+
+.support-form button:hover {
+    background: linear-gradient(135deg, #5d3a99 0%, #8c42a8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(110, 72, 170, 0.3);
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 768px) {
+    .support-widget {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .support-form {
+        width: 280px;
+    }
+}
+.cart-counter {
+    background-color: #ff5722;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    margin-top: 5px;
+}
